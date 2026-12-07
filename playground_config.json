@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "startingLives",
+      "type": "number",
+      "label": "Starting Lives",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "name": "basePointsPerGate",
+      "type": "number",
+      "label": "Base Points Per Gate",
+      "default": 100,
+      "min": 50,
+      "max": 250,
+      "step": 25
+    },
+    {
+      "name": "maxStreakMultiplier",
+      "type": "number",
+      "label": "Max Streak Multiplier",
+      "default": 5,
+      "min": 2,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "name": "normalBaseSpeed",
+      "type": "number",
+      "label": "Normal Road Speed",
+      "default": 170,
+      "min": 110,
+      "max": 260,
+      "step": 10
+    },
+    {
+      "name": "speedStepPerSolved",
+      "type": "number",
+      "label": "Speed Gain Per Solved",
+      "default": 5,
+      "min": 0,
+      "max": 15,
+      "step": 1
+    },
+    {
+      "name": "maxSpeedCap",
+      "type": "number",
+      "label": "Maximum Speed Cap",
+      "default": 350,
+      "min": 220,
+      "max": 480,
+      "step": 10
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "name": "defaultSfxVolume",
+      "type": "number",
+      "label": "Default SFX Volume",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "startingLives": 3,
+    "basePointsPerGate": 100,
+    "maxStreakMultiplier": 5,
+    "normalBaseSpeed": 170,
+    "speedStepPerSolved": 5,
+    "maxSpeedCap": 350,
+    "defaultMusicVolume": 0.25,
+    "defaultSfxVolume": 0.6
+  }
+}

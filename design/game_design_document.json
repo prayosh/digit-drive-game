@@ -1,0 +1,115 @@
+{
+  "title": "Digit Drive",
+  "language": [
+    "en"
+  ],
+  "hook": "Solve fast and steer smart",
+  "game_overview": "Steer through highway answer gates to solve mental math equations in an endless top-down driving reflex game with custom settings and five vehicles.",
+  "artstyle": "cartoon",
+  "genre": "arcade",
+  "winning_condition": "Endless high-score challenge: maximize your score, accuracy, and consecutive correct-answer streaks to beat your saved personal best.",
+  "losing_condition": "Passing through wrong answer gates deducts 1 life per mistake; when all 3 lives reach 0, the run ends and displays the Game Over summary.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard",
+    "dpad"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": true,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "A / Left Arrow / D-Pad Left / Touch: Tap Left Road or Swipe Left",
+      "action": "Switch smoothly one lane to the left."
+    },
+    {
+      "input": "D / Right Arrow / D-Pad Right / Touch: Tap Right Road or Swipe Right",
+      "action": "Switch smoothly one lane to the right."
+    },
+    {
+      "input": "P / Escape / On-Screen Pause Button",
+      "action": "Pause or resume active gameplay."
+    },
+    {
+      "input": "M / On-Screen Sound Button",
+      "action": "Toggle synthesized sound effects and music mute."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "No virtual pad. The player vehicle drives forward automatically while tapping the left or right side of the road (or directly tapping a lane / swiping left or right anywhere on the play surface) switches lanes smoothly. Keyboard (A/D, Left/Right Arrows, P/Escape, M) and D-Pad inputs remain active alongside touch on every device.",
+      "summary": "Direct road tap and swipe lane-switching with no virtual pad."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Glanceable Clarity: Equations and lane numbers must be readable in under a fraction of a second while scrolling. 2. Genuine Mental Math: Smart near-miss distractors reward real calculation over blind guessing. 3. Effortless Control: Snappy, forgiving lane switching lets the player focus on arithmetic rather than wrestling steering. 4. Tailored Challenge: Deep customization of operations, digit sizes, term counts, lanes, and pace welcomes every skill level.",
+      "summary": "Core guiding principles balancing mental math clarity and arcade flow."
+    },
+    {
+      "title": "Core Loop",
+      "content": "An arithmetic expression appears in the compact top HUD banner while a row of lane-aligned Answer Gates scrolls toward the player from the top of the highway. The player computes the answer and steers into the matching lane before impact. Passing through the correct gate awards points plus a streak combo multiplier, fires positive visual and audio feedback, smoothly advances road speed, and spawns the next equation and gate row. Passing through a wrong gate deducts 1 of 3 lives, triggers a brief shake/flash cue, resets the streak, and advances to the next wave. At 0 lives, Game Over displays Final Score, Best Score (persisted in localStorage), Accuracy %, Problems Solved, and an instant Play Again button.",
+      "summary": "Read equation, calculate, switch lanes, clear gate, and escalate speed."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. Customizable Math Generator: Configurable Operation Mode (Addition Only +, Subtraction Only -, or Combined +/-), Operand Digit Size (1-digit 1-9, 2-digit 10-99, or 3-digit 100-999 with clean range scaling), Number of Terms (2, 3, or 4 terms), and a Non-Negative Subtraction Rule toggle (default ON so no intermediate step or final result drops below zero). 2. Smart Near-Miss Distractors: Each lane holds a unique number; wrong lanes generate plausible offsets within +-1 to +-15 (scaled to digit size, e.g., +-1 to +-5 for 1-digit, +-1 to +-12 for 2-digit, +-1 to +-15 or +-10/+/-20 place-value slips for 3-digit) with zero duplicates and respecting the non-negative rule when enabled. 3. Road Lanes & Pace: Selectable 2-Lane or 3-Lane highway and Base Speed presets (Relaxed, Normal, Fast) that scale gently upward as score increases while preserving fair mental-math reaction windows. 4. Streak & Scoring: Base points per solved gate (e.g., 100 pts) multiplied by active streak bonuses, with all settings, vehicle choice, and Best Score persisted in localStorage.",
+      "summary": "Customizable math engine, near-miss distractors, and progressive pacing."
+    },
+    {
+      "title": "Track Layout & Collision Rules",
+      "content": "Track Shape: Infinite linear vertical sprint scrolling down-to-up. Track Composition: High-contrast dark asphalt road divided into 2 or 3 wide equal-width lanes with crisp dashed white lane dividers, solid yellow/white edge stripes, and bright green flat-cartoon grassy verges dotted with scrolling roadside trees and shrubs (purely decorative, bounded by clean road curbs so the vehicle stays strictly inside the playable lanes with zero off-road stalls). Answer Gates: Horizontal lane-spanning overhead signboards/tiles positioned across every active lane in a single row, spaced far enough apart so only one active math wave demands attention at a time. Collision Rules: Clean AABB intersection check between the vehicle hitbox and the gate trigger zone resolves each wave exactly once, preventing double hits or missed gates.",
+      "summary": "Linear vertical multi-lane highway with lane-aligned answer gate portals."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: Vertical (road, lane markings, roadside scenery, and oncoming answer gates scroll smoothly downward to create continuous upward driving). Asset Orientation Baseline: All 5 selectable vehicles use a strict 90-degree orthogonal top-down perspective facing UP (12 o'clock) along the road axis. Player Controls & Action Mappings: steer_left (A / ArrowLeft / D-Pad Left / Left Road Tap / Swipe Left), steer_right (D / ArrowRight / D-Pad Right / Right Road Tap / Swipe Right), pause_toggle (P / Escape), mute_toggle (M). Movement Physics Dynamics: Continuous forward velocity governed by base pace plus gradual score-based scaling using clamped delta-time (dt). Lane changes interpolate smoothly via responsive spring-damped easing (~140ms transition) with a subtle +-12 degree steering yaw tilt that straightens upon centering. Camera Behavior: Fixed forward-looking top-down framing with the player vehicle anchored in the lower quarter (~78% canvas height) to maximize reading time for incoming answer gates.",
+      "summary": "Vertical upward driving with smooth lateral lane transitions."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Layer Separation: Surrounding flat-cartoon grass and roadside foliage use softer medium-saturation greens with zero collision; the highway uses deep matte slate tarmac (#2B3340) with crisp white dashed lane lines so vivid vehicle silhouettes and bright answer tiles pop instantly. Obstacle & Outcome Affordance: Incoming Answer Gates render as bright, high-contrast rounded signboard tiles with bold dark typography and clear lane borders; passing a correct gate flashes vibrant emerald (#10B981) with a celebratory burst, while a wrong gate flashes crimson (#EF4444) with a clear X indicator. HUD Overlay Integration: A compact, sleek top bar houses the bold math equation banner, score/streak readout, heart lives indicator, and Pause/Mute icon buttons sized cleanly for narrow portrait widths without obscuring upcoming gates. Portrait-Only Viewport Framing: The game runs strictly in portrait orientation (9:16 vertical frame), filling portrait mobile screens cleanly with zero scrollbars and aligning horizontally and vertically at the center of desktop screens against a complementary dark backdrop; mobile devices rotated to landscape display a Portrait Mode Only rotation prompt and auto-pause active gameplay.",
+      "summary": "Bright flat-cartoon portrait layout centered on desktop screens."
+    },
+    {
+      "title": "Vehicles & Garage Selection",
+      "content": "Players choose from 5 distinct top-down vehicles in the Main Menu / Garage Selector, each displayed with a clear top-down preview card and persisted in localStorage: 1. City Hatchback (agile sky-blue compact hatchback), 2. Sports Coupe (sleek crimson coupe with white racing stripe), 3. Off-Road SUV (sturdy wider-stance forest-green jeep with roof rack and spare wheel), 4. Pickup Truck (bright amber-yellow utility truck with open bed), and 5. Retro Buggy (distinct purple-and-gold open-wheel racer with exposed roll cage). Vehicle selection is purely cosmetic/expressive so every car remains fair and responsive across lanes.",
+      "summary": "Five distinct selectable top-down vehicles with garage previews."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Generous Sightlines: Gates spawn above the top edge with ample travel time calibrated to the selected pace and term complexity. 2. Speed Ceiling: Progressive speed scaling approaches an ergonomic upper cap so 3-digit or 4-term equations remain solvable. 3. Unique Answer Guarantee: Validation guarantees all lane options in a row are distinct integers with exactly one correct answer. 4. Non-Negative Guard: Default-on toggle prevents confusing negative intermediate or final values during subtraction. 5. Instant Pause: Players can pause mid-run without penalty.",
+      "summary": "Safeguards keeping mental calculation fair at every speed tier."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation/Input Juice: Subtle vehicle banking tilt, soft lane target glow, and faint tire-dust puffs during lane switches. State Change Juice: Smooth speed-line streaks along the road edges and a golden streak badge pulse as consecutive combos climb (3x, 5x, 10x), plus a subtle red vignette pulse when down to 1 life. Impact/Resolution Juice: Correct gates burst into emerald/gold confetti sparks with floating +points text and a crisp Web Audio ascending major chime; wrong gates trigger a brief 180ms camera shake, crimson flash, floating correct-answer correction callout, and a muted low buzzer thud.",
+      "summary": "Crisp visual and Web Audio feedback across input, streaks, and gate hits."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Appeals to students, puzzle enthusiasts, and casual arcade players seeking an engaging mental-math reflex trainer. Tracks persistent local Best Score, session Accuracy percentage, Total Problems Solved, and Longest Streak on the Game Over screen to motivate self-improvement.",
+      "summary": "Designed for daily brain training, students, and arcade score chasers."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Large high-contrast sans-serif numerals on both the math banner and answer gates ensure instant legibility. Correct and incorrect outcomes pair color with iconography (checkmark vs. cross), motion, and distinct audio pitch cues so gameplay never relies on color alone. Includes Relaxed speed mode, adjustable difficulty settings, full keyboard/D-Pad/touch support, and an instant audio Mute toggle.",
+      "summary": "High-legibility typography, multi-modal feedback, and customizable pace."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Seamless state machine covering: Main Menu (Game Title, Play button, interactive 5-Vehicle Garage Selector, Settings modal/panel for all math and road parameters) -> Active Gameplay (compact top HUD with Pause and Mute) -> Pause Overlay (Resume, Settings summary, Quit to Menu) -> Game Over Screen (Final Score, Best Score, Accuracy %, Problems Solved, Play Again, and Main Menu buttons). All state resets cleanly on restart with proper delta-time requestAnimationFrame handling and smooth window resizing.",
+      "summary": "Complete menu, garage, settings, gameplay, pause, and game-over flow."
+    }
+  ]
+}
