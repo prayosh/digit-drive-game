@@ -1080,6 +1080,7 @@ export default function App() {
 
     // Gentle ambient scrolling road on the Main Menu background
     if (status === 'START') {
+      sim.shakeTimer = 0;
       const menuSpeed = 95;
       sim.scrollY = (sim.scrollY + menuSpeed * dt) % 10000;
       for (let i = 0; i < sim.trees.length; i++) {
@@ -1106,6 +1107,7 @@ export default function App() {
       isHowToPlayOpenRef.current ||
       isSettingsOpenRef.current
     ) {
+      sim.shakeTimer = 0;
       return;
     }
 
@@ -1453,6 +1455,7 @@ export default function App() {
             }));
 
             if (sim.lives <= 0) {
+              sim.shakeTimer = 0;
               shouldGameOver = true;
               setGameState((prev) => ({
                 ...prev,
@@ -1533,8 +1536,14 @@ export default function App() {
 
     ctx.save();
 
-    // Camera shake on wrong gate hit
-    if (sim.shakeTimer > 0) {
+    // Camera shake on wrong gate hit (only during active unpaused gameplay)
+    if (
+      sim.shakeTimer > 0 &&
+      gameStateRef.current.status === 'PLAYING' &&
+      !isGameMenuOpenRef.current &&
+      !isHowToPlayOpenRef.current &&
+      !isSettingsOpenRef.current
+    ) {
       const maxDur = Math.max(0.01, getConfig('shakeDurationSec') as number);
       const mag =
         (getConfig('shakeMagnitudePx') as number) * (sim.shakeTimer / maxDur);
@@ -2300,7 +2309,7 @@ export default function App() {
                   }}
                   className="min-h-[48px] px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs sm:text-sm whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                   <Settings size={15} className="text-sky-300 shrink-0" />
-                  Math & Road
+                  Settings
                 </button>
                 <button
                   type="button"
@@ -2322,13 +2331,13 @@ export default function App() {
           </MenuOverlay>
         )}
 
-        {/* MATH & ROAD SETTINGS MODAL */}
+        {/* SETTINGS MODAL */}
         {isSettingsOpen && (
           <MenuOverlay tone="neutral" zIndex={50}>
             <div className="w-full max-w-sm max-h-[calc(100dvh-16px)] overflow-y-auto flex flex-col bg-slate-900 border-2 border-sky-400/80 rounded-2xl p-4 [@media(max-height:450px)]:p-3 gap-3 [@media(max-height:450px)]:gap-2 shadow-2xl">
               <div className="w-full flex items-center justify-between gap-2">
                 <h2 className="text-lg sm:text-xl font-black text-sky-300">
-                  Math & Road Settings
+                  Settings
                 </h2>
                 <button
                   type="button"
