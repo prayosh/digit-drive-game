@@ -56,6 +56,7 @@ import {
   useAssets,
   useInput,
 } from './utils/helper';
+import {OfflineIndicator, PWAInstallButton} from './PWAComponents';
 import {
   usePlayground,
   usePlaygroundGameLifecycle,
@@ -2323,6 +2324,9 @@ export default function App() {
                 </button>
               </div>
 
+              {/* In-App PWA Install Button (hidden when installed) */}
+              <PWAInstallButton />
+
               {/* Active Mode Summary Pill */}
               <div className="w-full px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] font-semibold text-slate-300 text-center [@media(max-height:450px)]:hidden">
                 {formatSettingsSummary(settings)}
@@ -2493,6 +2497,8 @@ export default function App() {
                   ))}
                 </div>
               </div>
+
+              <PWAInstallButton />
 
               <button
                 type="button"
@@ -2811,6 +2817,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

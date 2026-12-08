@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app background -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+
+  <!-- Green meadow verges on left and right -->
+  <rect x="32" y="32" width="84" height="448" rx="42" fill="#5DAE53" />
+  <rect x="396" y="32" width="84" height="448" rx="42" fill="#5DAE53" />
+
+  <!-- Asphalt highway -->
+  <rect x="88" y="24" width="336" height="464" rx="28" fill="#2B3340" stroke="#FBBF24" stroke-width="10" />
+
+  <!-- Dashed lane lines -->
+  <rect x="196" y="56" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="196" y="160" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="196" y="264" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="196" y="368" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+
+  <rect x="304" y="56" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="304" y="160" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="304" y="264" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+  <rect x="304" y="368" width="12" height="64" rx="6" fill="#F1F5F9" opacity="0.85" />
+
+  <!-- Overhead highway math gantry sign -->
+  <rect x="70" y="76" width="372" height="108" rx="20" fill="#0F172A" stroke="#38BDF8" stroke-width="8" />
+  <rect x="84" y="90" width="344" height="80" rx="12" fill="#0284C7" />
+  <text x="256" y="148" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="54" fill="#FFFDF7" letter-spacing="2">7 + 5</text>
+
+  <!-- Stylized crimson sports coupe -->
+  <g transform="translate(256, 355)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="8" rx="54" ry="86" fill="#0F172A" opacity="0.55" />
+    <!-- Tires -->
+    <rect x="-54" y="-62" width="18" height="36" rx="6" fill="#0F172A" />
+    <rect x="36" y="-62" width="18" height="36" rx="6" fill="#0F172A" />
+    <rect x="-54" y="28" width="18" height="38" rx="6" fill="#0F172A" />
+    <rect x="36" y="28" width="18" height="38" rx="6" fill="#0F172A" />
+    <!-- Car body -->
+    <rect x="-44" y="-82" width="88" height="164" rx="28" fill="#EF4444" stroke="#991B1B" stroke-width="6" />
+    <!-- Twin racing stripes -->
+    <rect x="-14" y="-76" width="10" height="152" rx="4" fill="#F8FAFC" />
+    <rect x="4" y="-76" width="10" height="152" rx="4" fill="#F8FAFC" />
+    <!-- Windshield -->
+    <path d="M -32 -36 Q 0 -52 32 -36 L 26 4 Q 0 -4 -26 4 Z" fill="#0F172A" />
+    <path d="M -24 -30 Q 0 -42 24 -30 L 20 -10 Q 0 -16 -20 -10 Z" fill="#38BDF8" opacity="0.45" />
+    <!-- Roof -->
+    <rect x="-26" y="4" width="52" height="38" rx="12" fill="#DC2626" />
+    <!-- Headlights -->
+    <rect x="-36" y="-78" width="16" height="10" rx="5" fill="url(#amberGrad)" />
+    <rect x="20" y="-78" width="16" height="10" rx="5" fill="url(#amberGrad)" />
+  </g>
+</svg>
